@@ -1,0 +1,74 @@
+.wrapper {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;
+  left: 24px;
+  z-index: 60;
+}
+
+.button {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid #2a2a2a;
+  background: #202020;
+  color: #f4d07a;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.46);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s,
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-1px) scale(1.04);
+  border-color: color-mix(in srgb, var(--color-gold) 38%, #2a2a2a);
+}
+
+.button:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-gold) 55%, #2a2a2a);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-gold) 28%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--color-gold) 20%, transparent),
+    0 8px 28px rgba(0, 0, 0, 0.46);
+}
+
+.buttonOpen {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-void);
+  box-shadow:
+    0 0 0 1px rgba(229, 177, 67, 0.31),
+    0 8px 32px rgba(229, 177, 67, 0.4);
+}
+
+.icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-void);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+  border: 1px solid rgba(17, 17, 17, 0.8);
+}

@@ -1,0 +1,342 @@
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-radius: 10px;
+  background: #202020;
+  transition: box-shadow 0.15s;
+  /* Allow children to control their height (don't clip content during resize) */
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.widget:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgba(229, 177, 67, 0.45),
+    0 0 0 2px rgba(229, 177, 67, 0.16);
+}
+
+.titleInput {
+  background: transparent;
+  border: none;
+  /* border-bottom: 1px solid #2a2a2a; */
+  border-radius: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding: 10px 13px 8px;
+  outline: none;
+}
+
+.titleInput:focus {
+  border-bottom-color: var(--color-gold);
+}
+
+.titleInput::placeholder {
+  opacity: 0.4;
+}
+
+.titleDisplay {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding: 10px 13px 8px;
+}
+
+.contentArea {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  padding: 11px 13px;
+  min-height: 100px;
+  resize: vertical;
+  outline: none;
+  line-height: 1.65;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contentArea:focus {
+  background: transparent;
+}
+
+.contentArea::placeholder {
+  opacity: 0.4;
+}
+
+.toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 5px 8px;
+  /* background: #181818; */
+}
+
+.noteHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background: #181818;
+}
+
+.formatButton {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* background: rgba(255, 255, 255, 0.03); */
+  background: transparent;
+  color: var(--color-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+.formatButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-text);
+}
+
+.formatButton:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 1px;
+}
+
+.preview {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-secondary);
+  cursor: text;
+  min-height: 72px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  opacity: 1;
+  white-space: normal;
+}
+
+.preview :global(.note-h1),
+.preview :global(.note-h2),
+.preview :global(.note-h3) {
+  margin: 0.45em 0 0.25em;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.preview :global(.note-h1) {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.preview :global(.note-h2) {
+  font-size: 14px;
+}
+
+.preview :global(.note-h3) {
+  font-size: 13px;
+}
+
+.preview :global(.note-divider) {
+  border: none;
+  border-top: 1px solid #2a2a2a;
+  margin: 7px 0;
+}
+
+.preview :global(p) {
+  margin: 0.25em 0;
+}
+
+.preview :global(ul),
+.preview :global(ol) {
+  margin: 0.25em 0;
+  padding-left: 1.25em;
+}
+
+.preview :global(.note-code) {
+  background: var(--color-overlay);
+  color: var(--color-teal);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.preview :global(pre) {
+  background: var(--color-overlay);
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.preview :global(pre code) {
+  background: none;
+  padding: 0;
+}
+
+.preview :global(.note-quote) {
+  border-left: 3px solid var(--color-gold);
+  margin: 0.25em 0;
+  padding-left: 8px;
+  opacity: 0.8;
+}
+
+.preview :global(a) {
+  color: var(--color-gold);
+}
+
+.preview :global(.note-check-item) {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0;
+  margin-left: -1.2em;
+}
+
+.preview :global(.note-check) {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid #2a2a2a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.preview :global(.note-check-done) {
+  background: var(--color-violet);
+  border-color: var(--color-violet);
+}
+
+.preview :global(.note-check-done::before) {
+  content: "✓";
+  color: #111111;
+  font-size: 8px;
+}
+
+.preview :global(.note-check-text-done) {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.editorWrap {
+  position: relative;
+}
+
+.slashMenu {
+  position: absolute;
+  left: 12px;
+  top: calc(100% + 4px);
+  z-index: 10;
+  min-width: 170px;
+  background: var(--color-surface);
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.slashItem {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 7px 11px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.slashItem:hover {
+  background: #242424;
+}
+
+.slashItemActive {
+  background: #242424;
+}
+
+.statsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 13px;
+  background: #181818;
+}
+
+.statsLeft,
+.statsRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.statsLeft {
+  flex-wrap: wrap;
+}
+
+.statText {
+  font-size: 10.5px;
+  color: var(--color-muted);
+}
+
+.statDot {
+  font-size: 10px;
+  color: var(--color-muted);
+}
+
+.saveState {
+  font-size: 10.5px;
+}
+
+.saveStateSaved {
+  color: #57cab7;
+}
+
+.saveStateSaving {
+  color: var(--color-gold);
+}
+
+.saveStateUnsaved {
+  color: var(--color-muted);
+}
+
+.exportButton {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.exportButton:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.08);
+}

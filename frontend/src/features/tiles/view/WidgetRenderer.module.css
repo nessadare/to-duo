@@ -1,0 +1,19 @@
+.widgetFrame {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.boxed {
+  /* padding: 8px; */
+  border-radius: 10px;
+  /* background: #181818; */
+  /* box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03); */
+}
+
+.borderless {
+  padding: 0;
+  border: none;
+  background: transparent;
+}

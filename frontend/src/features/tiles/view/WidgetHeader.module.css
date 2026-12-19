@@ -1,0 +1,56 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.headerOverlay {
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--widget-badge-bg);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.badge:hover {
+  background: var(--widget-badge-bg-hover);
+}
+
+.badgeIcon {
+  font-size: 10px;
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  flex: none;
+  background: #2a2a2a;
+}
+
+.actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+}

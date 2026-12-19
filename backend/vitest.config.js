@@ -1,0 +1,11 @@
+const { defineConfig } = require("vitest/config");
+
+module.exports = defineConfig({
+  test: {
+    globals: true,
+    environment: "node",
+    include: ["**/*.test.js"],
+    exclude: ["**/node_modules/**", "**/*.integration.test.js"],
+    setupFiles: ["./test/setupEnv.js"],
+  },
+});

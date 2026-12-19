@@ -1,0 +1,36 @@
+.wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+  pointer-events: none;
+}
+
+.banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(229, 177, 67, 0.12);
+  border: 1px solid rgba(229, 177, 67, 0.3);
+  border-radius: 40px;
+  padding: 6px 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(229, 177, 67, 0.18);
+}
+
+.icon {
+  font-size: 10px;
+  color: var(--color-gold);
+}
+
+.text {
+  font-size: 10.5px;
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: normal;
+}

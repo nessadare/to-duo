@@ -1,0 +1,494 @@
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.headerActions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+.clearCompletedBtn {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  opacity: 0.3;
+  border-radius: 0;
+  font-size: 0.6875rem;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.clearCompletedBtn:hover {
+  color: var(--color-gold);
+  opacity: 0.2;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  padding: 0 10px;
+}
+
+.progressMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.progressText {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.progressBar {
+  height: 2px;
+  background: #2a2a2a;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  background: #9b6bff;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.taskRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  cursor: default;
+  background: transparent;
+  transition: opacity 0.2s;
+}
+
+.taskRowDone {
+  opacity: 0.4;
+}
+
+.taskBlock {
+  border-radius: 8px;
+  transition: background-color 0.15s;
+  padding: 2px 0;
+}
+
+.taskBlock:hover {
+  background: rgba(155, 107, 255, 0.06);
+}
+
+.taskBlockOverdue .taskText,
+.taskBlockOverdue .taskTextDone {
+  color: #ff9f9f;
+}
+
+.dragHandle {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-top: 2px;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  cursor: grab;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dragHandleVisible {
+  opacity: 1;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #9b6bff;
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.taskText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.taskTextDone {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  text-decoration: line-through;
+  line-height: 1.4;
+}
+
+.editInput {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 162, 76, 0.4);
+  border-radius: 5px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 2px 7px;
+  outline: none;
+}
+
+.editInputExpanded {
+  min-height: 48px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.meta {
+  font-size: 10px;
+  flex-shrink: 0;
+  min-width: 54px;
+  text-align: right;
+  color: var(--color-teal);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+
+.metaOverdue {
+  font-size: 10px;
+  flex-shrink: 0;
+  min-width: 54px;
+  text-align: right;
+  font-weight: 600;
+  color: #e05252;
+  white-space: nowrap;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+
+.todayBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+
+.recurrenceBadge {
+  border: 1px solid rgba(155, 107, 255, 0.35);
+  background: rgba(155, 107, 255, 0.08);
+  color: var(--color-violet);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.iconBtn {
+  color: var(--color-text);
+  opacity: 0.4;
+  padding: 2px;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  line-height: 1;
+  border-radius: 4px;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+
+.iconBtn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hoverActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.alwaysVisibleAction {
+  flex: 0 0 auto;
+}
+
+.actionBtn {
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 0.1s,
+    background 0.1s,
+    transform 0.1s;
+}
+
+.actionBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-0.5px);
+}
+
+.actionBtn:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 1px;
+}
+
+.noteActionHasNote {
+  color: var(--color-gold);
+  background: transparent;
+}
+
+.noteActionActive {
+  color: var(--color-gold);
+  background: rgba(229, 177, 67, 0.18);
+}
+
+.noteActionActive:hover {
+  background: rgba(229, 177, 67, 0.24);
+}
+
+.deleteAction:hover {
+  color: #ff6464;
+}
+
+.secondaryAction {
+  overflow: hidden;
+  flex: 0 0 0;
+  max-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.taskBlock:hover .secondaryAction,
+.taskBlock:focus-within .secondaryAction {
+  flex: 0 0 auto;
+  max-width: 96px;
+  padding: 6px 8px;
+  opacity: 1;
+  pointer-events: auto;
+  margin: 0 2px;
+}
+
+@media (hover: none) {
+  .secondaryAction {
+    flex: 0 0 auto;
+    max-width: 96px;
+    padding: 6px 8px;
+    opacity: 1;
+    pointer-events: auto;
+    margin: 0 2px;
+  }
+}
+
+.taskBlock:hover .recurrenceBadge.secondaryAction,
+.taskBlock:focus-within .recurrenceBadge.secondaryAction {
+  border: 1px solid rgba(155, 107, 255, 0.35);
+  background: rgba(155, 107, 255, 0.08);
+}
+
+.dateButtonWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.hoverActions .dateButtonWrap {
+  flex: 0 0 auto;
+}
+
+.dateInputOverlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border: none;
+  z-index: 1;
+}
+
+.dateActionBtn {
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.dateLabel {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.dateLabelOverdue {
+  font-size: 10px;
+  font-weight: 600;
+  color: #e05252;
+}
+
+.noteArea {
+  margin-top: 2px;
+  margin-left: 38px;
+  width: calc(100% - 32px);
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 11px;
+  padding: 4px 8px;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.noteDisplay {
+  margin-left: 38px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--color-muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.subtaskArea {
+  margin-left: 38px;
+  margin-top: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subtaskRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.subtaskDeleteBtn {
+  margin-left: auto;
+  padding: 2px 4px;
+}
+
+.subtaskCheckbox {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  accent-color: #9b6bff;
+  cursor: pointer;
+}
+
+.subtaskText {
+  flex: 1;
+  font-size: 12px;
+  color: var(--color-secondary);
+}
+
+.subtaskTextDone {
+  flex: 1;
+  font-size: 12px;
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.addInput {
+  width: 100%;
+  background: #202020;
+  border: 1px solid #2a2a2a;
+  border-bottom: 1px solid #2a2a2a;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 7px 11px;
+  outline: none;
+}
+
+.addInput:focus {
+  border-color: var(--color-gold);
+}
+
+.addInput::placeholder {
+  opacity: 0.4;
+}
+
+.addRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+/* .addRow:focus-within {
+  background: rgba(229, 177, 67, 0.07);
+} */
+
+.addInputExpanded {
+  min-height: 56px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.todayToggle {
+  border-radius: 6px;
+  color: var(--color-secondary);
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.addError {
+  margin: 2px 0 0;
+  color: #ff8f8f;
+  font-size: 0.6875rem;
+}

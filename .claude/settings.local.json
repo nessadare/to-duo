@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vitest *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(node src/server.js)",
+      "Bash(npx vite *)",
+      "Bash(node src/app.js)"
+    ]
+  }
+}

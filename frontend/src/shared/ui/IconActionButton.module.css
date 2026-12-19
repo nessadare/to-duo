@@ -1,0 +1,39 @@
+.button {
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 0.12s,
+    background 0.12s,
+    transform 0.12s,
+    opacity 0.12s;
+}
+
+.button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-0.5px);
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 1px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+.destructive:hover {
+  color: #ff6464;
+}

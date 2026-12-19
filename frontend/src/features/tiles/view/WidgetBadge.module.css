@@ -1,0 +1,61 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  /* line-height: 1; */
+  white-space: nowrap;
+  background: var(--widget-badge-bg);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    opacity 0.12s;
+}
+
+.badge:hover {
+  background: var(--widget-badge-bg-hover);
+}
+
+.badgeUpdated {
+  animation: badgeFlash 0.22s ease;
+}
+
+@keyframes badgeFlash {
+  0% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.badgeIcon {
+  font-size: 10px;
+}
+
+.badgeTitle {
+  display: inline-flex;
+  align-items: center;
+  min-width: 20px;
+}
+
+.inlineInput {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  width: auto;
+  min-width: 20px;
+  outline: none;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}

@@ -1,0 +1,377 @@
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.layoutActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shuffleBtn {
+  margin-left: 2px;
+}
+
+.layoutToggleRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 7px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  padding: 5px 9px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.searchInput:focus {
+  border-color: var(--color-gold);
+}
+
+.mediaGrid {
+  display: block;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 7px;
+}
+
+.layoutGrid .cell {
+  min-height: 140px;
+}
+
+.layoutList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.layoutList .mediaWrap {
+  width: 100%;
+}
+
+.layoutList .cell {
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+.layoutMasonry {
+  display: block;
+  columns: 2;
+  column-gap: 12px;
+}
+
+.mediaWrap {
+  break-inside: avoid;
+  margin-bottom: 0;
+}
+
+.layoutMasonry .mediaWrap {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1.08;
+  border-radius: 10px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: #202020;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.cell:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+.quoteCell {
+  aspect-ratio: auto;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 11px 8px;
+}
+
+.listImageCell {
+  display: flex;
+  align-items: stretch;
+  min-height: 112px;
+  padding: 0;
+}
+
+.listMediaThumb {
+  width: 128px;
+  min-width: 128px;
+  background-size: cover;
+  background-position: center;
+}
+
+.listMediaBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px 8px;
+}
+
+.listCaption {
+  margin: 0;
+  font-size: 0.78125rem;
+  color: var(--color-text);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.listCellFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.placeholder {
+  background: #202020;
+}
+
+.placeholderVisual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+}
+
+.placeholderIcon {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-muted);
+  opacity: 0.35;
+}
+
+.shuffled {
+  box-shadow:
+    0 0 0 1px rgba(210, 182, 112, 0.5),
+    0 0 22px rgba(210, 182, 112, 0.28);
+}
+
+.cellOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 4px;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.placeholderOverlay {
+  opacity: 1;
+  background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.45));
+}
+
+.cell:hover .cellOverlay {
+  opacity: 1;
+}
+
+.caption {
+  font-size: 0.75rem;
+  color: #fff;
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.quote {
+  margin: 0;
+  font-size: 0.78125rem;
+  color: var(--color-text);
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.source {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.favBtn {
+  padding: 0;
+  width: 14px;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #fff;
+  opacity: 0.6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s;
+}
+
+.favBtn[data-active="true"] {
+  opacity: 1;
+  color: var(--color-gold);
+}
+
+.favBtn:disabled {
+  opacity: 0.6;
+}
+
+.deleteBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.625rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  padding: 2px 6px;
+  transition:
+    opacity 0.15s,
+    color 0.15s;
+}
+
+.cell:hover .deleteBtn,
+.cell:focus-within .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: #ff6464;
+}
+
+@media (hover: none) {
+  .deleteBtn {
+    opacity: 1;
+  }
+}
+
+.addForm {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  padding: 10px;
+  background: #202020;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+}
+
+.addTextarea {
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 7px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  padding: 8px 10px;
+  outline: none;
+  resize: none;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+}
+
+.addTextarea:focus {
+  border-color: var(--color-gold);
+}
+
+.addTrigger {
+  background: none;
+  border: 1px dashed #2a2a2a;
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--color-muted);
+  font-size: 0.78125rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.addInput {
+  flex: 1;
+  min-width: 0;
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 7px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  padding: 7px 10px;
+  outline: none;
+}
+
+.addInput:focus {
+  border-color: var(--color-gold);
+}
+
+.addInput::placeholder {
+  opacity: 0.4;
+}
+
+.addError {
+  margin: 2px 0 0;
+  color: #ff8f8f;
+  font-size: 0.6875rem;
+}

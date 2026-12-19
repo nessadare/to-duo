@@ -1,0 +1,169 @@
+.container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 60;
+}
+
+.menu {
+  position: absolute;
+  bottom: 66px;
+  left: 0;
+  background: #202020;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 9px 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  min-width: 220px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+  z-index: 61;
+}
+
+.menuOpen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.menuHeader {
+  padding: 2px 14px 9px;
+  border-bottom: 1px solid #2a2a2a;
+  margin-bottom: 5px;
+}
+
+.menuHeaderText {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888888;
+  font-family: var(--font-body);
+  letter-spacing: 0.1em;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  cursor: grab;
+  transition: background 0.12s;
+  user-select: none;
+}
+
+.menuItem:hover {
+  background: #282828;
+}
+
+.menuItemIcon {
+  font-size: 14px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.menuItemBody {
+  pointer-events: none;
+}
+
+.menuItemLabel {
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.menuItemDesc {
+  font-size: 9px;
+  color: #888888;
+  font-family: var(--font-body);
+}
+
+.divider {
+  height: 1px;
+  background: #2a2a2a;
+  margin: 5px 0;
+}
+
+.blankTileItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.blankTileItem:hover {
+  background: #282828;
+}
+
+.blankTileIcon {
+  font-size: 14px;
+  color: #cccccc;
+}
+
+.blankTileLabel {
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.blankTileDesc {
+  font-size: 9px;
+  color: #888888;
+  font-family: var(--font-body);
+}
+
+.fabButton {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #202020;
+  border: 1px solid #2a2a2a;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  transition:
+    background 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  outline: none;
+  z-index: 62;
+}
+
+.fabButton:hover {
+  transform: scale(1.08);
+}
+
+.fabButtonOpen {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-void);
+  box-shadow:
+    0 0 0 1px rgba(229, 177, 67, 0.31),
+    0 8px 32px rgba(229, 177, 67, 0.4);
+}
+
+.fabIcon {
+  display: inline-block;
+  transform: rotate(0deg);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  line-height: 1;
+}
+
+.fabIconOpen {
+  transform: rotate(45deg);
+}
